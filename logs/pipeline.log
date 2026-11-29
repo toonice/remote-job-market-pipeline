@@ -2518,3 +2518,38 @@
 2026-11-28 17:25:25 | INFO     | no TABLEAU_SERVER_URL — skipping publish. CSV is ready for Tableau Public (GitHub raw URL works fine).
 2026-11-28 17:25:25 | INFO     | source counts: {'jobicy': 122, 'remotive': 16, 'remoteok': 100, 'arbeitnow': 897, 'adzuna': 0, 'simplyhired': 0}
 2026-11-28 17:25:25 | INFO     | done — jobs=1135 companies=7267 data_roles=424 tableau_rows=114 junior_uk_rows=17 top_skills=[('Excel', 9), ('Python', 8), ('SQL', 7), ('Power BI', 2), ('Snowflake', 1), ('dbt', 1)]
+2026-11-29 17:29:09 | INFO     | pipeline start
+2026-11-29 17:29:09 | INFO     | DB_PATH=/home/runner/work/remote-job-market-pipeline/remote-job-market-pipeline/remote_jobs.db
+2026-11-29 17:29:09 | INFO     | GET https://jobicy.com/api/v2/remote-jobs {'count': 100}
+2026-11-29 17:29:09 | INFO     | Jobicy → 100 jobs
+2026-11-29 17:29:09 | INFO     | GET https://jobicy.com/api/v2/remote-jobs {'count': 100, 'tag': 'data'}
+2026-11-29 17:29:09 | INFO     | Jobicy tag=data → 100 jobs
+2026-11-29 17:29:09 | INFO     | GET https://remotive.com/api/remote-jobs {'category': 'data'}
+2026-11-29 17:29:10 | INFO     | Remotive {'category': 'data'} → 16 jobs
+2026-11-29 17:29:10 | INFO     | GET https://remotive.com/api/remote-jobs {'search': 'junior data analyst'}
+2026-11-29 17:29:10 | INFO     | Remotive {'search': 'junior data analyst'} → 16 jobs
+2026-11-29 17:29:10 | INFO     | GET https://remoteok.com/api
+2026-11-29 17:29:10 | INFO     | RemoteOK → 100 jobs
+2026-11-29 17:29:10 | INFO     | GET https://www.arbeitnow.com/api/job-board-api {'page': 1}
+2026-11-29 17:29:11 | INFO     | Arbeitnow page 1 → 300 jobs
+2026-11-29 17:29:11 | INFO     | GET https://www.arbeitnow.com/api/job-board-api {'page': 2}
+2026-11-29 17:29:11 | INFO     | Arbeitnow page 2 → 300 jobs
+2026-11-29 17:29:11 | INFO     | GET https://www.arbeitnow.com/api/job-board-api {'page': 3}
+2026-11-29 17:29:11 | INFO     | Arbeitnow page 3 → 300 jobs
+2026-11-29 17:29:12 | INFO     | ADZUNA_APP_ID / ADZUNA_APP_KEY not set — skipping Adzuna
+2026-11-29 17:29:12 | INFO     | GET https://www.simplyhired.co.uk/search {'q': 'graduate data analyst', 'l': 'United Kingdom'}
+2026-11-29 17:29:12 | WARNING  | SimplyHired non-200 for 'graduate data analyst': 403
+2026-11-29 17:29:12 | INFO     | GET https://www.simplyhired.co.uk/search {'q': 'junior data analyst', 'l': 'United Kingdom'}
+2026-11-29 17:29:12 | WARNING  | SimplyHired non-200 for 'junior data analyst': 403
+2026-11-29 17:29:12 | INFO     | GET https://www.simplyhired.co.uk/search {'q': 'entry level data analyst', 'l': 'United Kingdom'}
+2026-11-29 17:29:12 | WARNING  | SimplyHired non-200 for 'entry level data analyst': 403
+2026-11-29 17:29:12 | INFO     | GET https://www.simplyhired.co.uk/search {'q': 'graduate analyst data', 'l': 'United Kingdom'}
+2026-11-29 17:29:13 | WARNING  | SimplyHired non-200 for 'graduate analyst data': 403
+2026-11-29 17:29:13 | INFO     | SimplyHired unique → 0
+2026-11-29 17:29:13 | INFO     | unique jobs after merge: 1108 (per source: jobicy=113, remotive=16, remoteok=100, arbeitnow=879, adzuna=0, simplyhired=0)
+2026-11-29 17:29:13 | INFO     | transformed 1108 jobs (488 data-ish)
+2026-11-29 17:29:13 | INFO     | wrote 1108 jobs to /home/runner/work/remote-job-market-pipeline/remote-job-market-pipeline/remote_jobs.db
+2026-11-29 17:29:13 | INFO     | csv → /home/runner/work/remote-job-market-pipeline/remote-job-market-pipeline/data/remote_jobs_tableau.csv (82 rows); junior UK → /home/runner/work/remote-job-market-pipeline/remote-job-market-pipeline/data/remote_jobs_junior_uk.csv (9 rows); full dump 1108 rows at remote_jobs_tableau_all.csv
+2026-11-29 17:29:13 | INFO     | no TABLEAU_SERVER_URL — skipping publish. CSV is ready for Tableau Public (GitHub raw URL works fine).
+2026-11-29 17:29:13 | INFO     | source counts: {'jobicy': 113, 'remotive': 16, 'remoteok': 100, 'arbeitnow': 879, 'adzuna': 0, 'simplyhired': 0}
+2026-11-29 17:29:13 | INFO     | done — jobs=1108 companies=7287 data_roles=488 tableau_rows=82 junior_uk_rows=9 top_skills=[('Python', 19), ('Excel', 8), ('SQL', 8), ('Power BI', 3), ('Snowflake', 2), ('Tableau', 2)]
